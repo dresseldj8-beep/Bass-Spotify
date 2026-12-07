@@ -35,7 +35,22 @@
 <section class="section" id="discover"><div class="section-head"><div><div class="kicker">FIND YOUR SOUND</div><h2>Musik entdecken</h2></div><div class="sub" id="searchStatus">Suche über Spotify nach Künstlern, Tracks und Alben</div></div><div class="searchbox"><input id="searchInput" type="search" placeholder="Track, Künstler oder Album suchen …" autocomplete="off"><button id="searchBtn">Suchen</button></div><div class="grid" id="results"><div class="empty">Verbinde Spotify und suche nach deinem nächsten Lieblings-Track.</div></div></section>
 <section class="section" id="playlists"><div class="section-head"><div><div class="kicker">YOUR COLLECTION</div><h2>Meine Playlists</h2><div class="sub" style="margin-top:7px">Deine gespeicherten Sounds – direkt aus deinem Spotify-Konto.</div></div><div class="section-tools"><span class="sub" id="playlistStatus">Deine Spotify-Playlists</span><button class="btn hidden" id="refreshPlaylists" type="button">↻ Aktualisieren</button></div></div><div id="favoritePlaylist" class="embed-card" style="margin-bottom:16px;border-color:#c8ff3540;background:linear-gradient(120deg,#c8ff3512,#111319 55%)"><div class="kicker">DEIN SOUND · DEIN FAVORIT</div><div class="empty" style="margin-top:12px">Verbinde Spotify und markiere eine Playlist mit ★ als deinen Favoriten.</div></div><div class="grid" id="playlistResults"><div class="empty">Verbinde Spotify, um deine Playlists hier zu sehen.</div></div></section>
 <section class="section" id="player"><div class="section-head"><div><div class="kicker">OFFICIAL SPOTIFY PLAYER</div><h2>Dein Player</h2></div><div class="sub">Offizielle Spotify-Einbettung</div></div><div class="embed-wrap"><div class="embed-card"><div class="kicker" style="margin-bottom:13px">NOW PLAYING / PREVIEW</div><div id="embed"><div class="empty">Wähle bei einem Suchergebnis „Öffnen“, um den offiziellen Spotify-Player hier einzubetten.</div></div><p class="notice">Die Wiedergabe läuft über Spotify. Die Einbettung unterliegt den Funktionen und Einschränkungen von Spotify und deinem Konto.</p></div><div class="info-card" id="account"><div class="kicker">DEIN PROFIL</div><div class="profile" style="margin-top:18px"><div class="avatar">♫</div><div><strong id="profileName">Noch nicht verbunden</strong><small id="profileStatus">Spotify-Verbindung ausstehend</small></div><span class="connection-pill hidden" id="connectedPill">ONLINE</span></div><p class="notice" id="profileHint">Melde dich mit Spotify an, um dein Profil und deine Spotify-Daten in diesem Browser abzurufen. Deine Anmeldung erfolgt direkt bei Spotify über OAuth mit PKCE.</p><button class="btn primary" id="accountLogin" style="margin-top:12px">Mit Spotify verbinden</button><button class="btn hidden" id="logoutBtn" style="margin-top:12px">Verbindung trennen</button><div id="connectSetup" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)"><div class="kicker">EINMALIGE EINRICHTUNG</div><p class="notice">Damit der Verknüpfen-Knopf direkt funktioniert, muss der Betreiber einmal die Spotify Client ID hinterlegen.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input id="clientIdInput" type="text" placeholder="Spotify Client ID" autocomplete="off" style="min-width:0;flex:1;background:#0c0f13;border:1px solid var(--line);border-radius:10px;padding:11px;color:white"><button class="btn" id="saveClientId">Speichern</button></div><a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;color:var(--lime);font-size:11px">Client ID im Spotify Developer Dashboard holen ↗</a></div></div></div></section>
-</main><footer class="footer"><span>© <span id="year"></span> Freiburg Bass Music</span><span>Made for the bass community · Spotify ist eine Marke von Spotify AB.</span></footer>
+</main><section class="section" id="autoDJ">
+ <div class="section-head"><div><div class="kicker">NONSTOP BASS · SMART QUEUE</div><h2>Auto DJ</h2></div><div class="sub" id="djStatus">Dein persönlicher Musikmix</div></div>
+ <div class="embed-card" style="border-color:#c8ff3540;background:linear-gradient(130deg,#c8ff3510,#111319 65%)">
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+   <label style="flex:1;min-width:190px"><span class="kicker">DEIN SOUND</span><select id="djMood" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:10px;background:#0c0f13;color:#fff;border:1px solid var(--line)"><option value="bass house">Bass House</option><option value="tech house">Tech House</option><option value="hardstyle">Hardstyle</option><option value="drum and bass">Drum &amp; Bass</option><option value="hard techno">Hard Techno</option><option value="EDM festival">Festival EDM</option><option value="electro house">Electro House</option></select></label>
+   <button class="btn primary" id="djStart">✦ Auto DJ starten</button><button class="btn" id="djShuffle">⇄ Zufall: Aus</button>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px">
+   <div style="flex:1;min-width:180px"><div class="kicker">JETZT IM MIX</div><strong id="djNow" style="display:block;margin-top:6px">Noch kein Mix gestartet</strong><small id="djArtist" style="color:var(--muted)">Wähle deinen Sound und starte den Auto DJ.</small></div>
+   <button class="btn" id="djPrev" disabled>‹ Zurück</button><button class="btn primary" id="djNext" disabled>Nächster Track ›</button>
+  </div>
+  <div id="djQueue" class="grid" style="margin-top:18px"><div class="empty">Deine DJ-Queue erscheint hier.</div></div>
+  <p class="notice">Die Musik läuft über den offiziellen Spotify-Player. Spotify steuert die Wiedergabe im eingebetteten Player; deshalb kann diese Web-Version den nächsten Titel nicht unbemerkt automatisch starten. Mit „Nächster Track“ steuerst du die Queue.</p>
+ </div>
+</section>
+<footer class="footer"><span>© <span id="year"></span> Freiburg Bass Music</span><span>Made for the bass community · Spotify ist eine Marke von Spotify AB.</span></footer>
 </div><div class="toast" id="toast"></div>
 <script>
 const DEFAULT_CLIENT_ID='2cad7e8cf4f14028bb084c49c401a5fa';
@@ -103,6 +118,44 @@ async function loadPlaylists(){
   $('playlistStatus').textContent='Playlists konnten nicht geladen werden';
  }
 }
+
+let djTracks=[],djIndex=0,djShuffle=false;
+function renderDJQueue(){
+ const host=$('djQueue');
+ if(!djTracks.length){host.innerHTML='<div class="empty">Starte einen Mix, um Tracks zu laden.</div>';return}
+ host.innerHTML=djTracks.map((t,i)=>'<article class="track" style="'+(i===djIndex?'border-color:#c8ff35':'')+'"><div class="cover">'+(t.album?.images?.[1]?.url||t.album?.images?.[0]?.url?'<img loading="lazy" src="'+safe(t.album?.images?.[1]?.url||t.album?.images?.[0]?.url)+'" alt="">':'<span class="symbol">♫</span>')+'</div><div class="track-title">'+safe(t.name)+'</div><div class="artist">'+safe(t.artists?.map(a=>a.name).join(', '))+'</div><div class="track-actions"><button data-djplay="'+i+'">'+(i===djIndex?'Jetzt läuft':'Abspielen')+'</button></div></article>').join('');
+ host.querySelectorAll('[data-djplay]').forEach(b=>b.addEventListener('click',()=>playDJTrack(Number(b.dataset.djplay))));
+}
+function playDJTrack(i){
+ if(!djTracks.length)return;
+ djIndex=(i+djTracks.length)%djTracks.length;
+ const t=djTracks[djIndex];
+ $('djNow').textContent=t.name;
+ $('djArtist').textContent=t.artists?.map(a=>a.name).join(', ')||'Spotify';
+ $('djPrev').disabled=djTracks.length<2;$('djNext').disabled=djTracks.length<2;
+ embed(t.id);renderDJQueue();$('djStatus').textContent='Track '+(djIndex+1)+' von '+djTracks.length;
+}
+async function startAutoDJ(){
+ if(!accessToken){toast('Bitte zuerst Spotify verbinden.');$('account').scrollIntoView({behavior:'smooth'});return}
+ const mood=$('djMood').value;
+ $('djStatus').textContent='Dein Mix wird zusammengestellt …';$('djQueue').innerHTML='<div class="empty">DJ sucht passende Tracks …</div>';$('djStart').disabled=true;
+ try{
+  const queries=[mood,mood+' bass'];
+  const results=await Promise.all(queries.map(q=>api('/search?'+new URLSearchParams({q,type:'track',limit:'20'}))));
+  const seen=new Set();djTracks=results.flatMap(x=>x.tracks?.items||[]).filter(t=>t.id&&!seen.has(t.id)&&seen.add(t.id));
+  if(!djTracks.length)throw Error('Keine passenden Tracks gefunden.');
+  if(djShuffle)djTracks.sort(()=>Math.random()-.5);
+  djIndex=0;renderDJQueue();playDJTrack(0);toast('Dein '+mood+'-Mix ist bereit!');
+ }catch(e){$('djStatus').textContent='Mix konnte nicht geladen werden';$('djQueue').innerHTML='<div class="empty">'+safe(e.message)+'</div>'}
+ finally{$('djStart').disabled=false}
+}
+$('djStart').addEventListener('click',startAutoDJ);
+$('djNext').addEventListener('click',()=>playDJTrack(djIndex+1));
+$('djPrev').addEventListener('click',()=>playDJTrack(djIndex-1));
+$('djShuffle').addEventListener('click',()=>{
+ djShuffle=!djShuffle;$('djShuffle').textContent='⇄ Zufall: '+(djShuffle?'An':'Aus');
+ if(djTracks.length){const current=djTracks[djIndex];djTracks=djTracks.filter(t=>t.id!==current.id);if(djShuffle)djTracks.sort(()=>Math.random()-.5);djTracks.unshift(current);djIndex=0;renderDJQueue()}
+});
 function embedPlaylist(id){$('embed').innerHTML='<iframe title="Spotify Playlist Player" src="https://open.spotify.com/embed/playlist/'+encodeURIComponent(id)+'?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';$('player').scrollIntoView({behavior:'smooth'});}
 function embed(id){$('embed').innerHTML='<iframe title="Spotify Player" src="https://open.spotify.com/embed/track/'+encodeURIComponent(id)+'?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';$('player').scrollIntoView({behavior:'smooth'}); }
 $('loginBtn').addEventListener('click',login);$('heroLogin').addEventListener('click',login);$('accountLogin').addEventListener('click',login);$('logoutBtn').addEventListener('click',logout);$('headerDisconnect').addEventListener('click',logout);$('refreshPlaylists').addEventListener('click',()=>loadPlaylists());$('searchBtn').addEventListener('click',search);$('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
