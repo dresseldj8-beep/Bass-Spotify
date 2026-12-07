@@ -25,6 +25,47 @@
 .connection-pill:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes wave{to{transform:scaleY(.28);opacity:.5}}
 @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:55px}.visual{height:290px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{display:none}}@media(max-width:620px){.shell{padding:0 17px}.topbar{height:68px}.brand{font-size:16px}.actions .btn:not(.primary){display:none}h1{letter-spacing:-3px}.hero{padding:48px 0 35px;gap:28px}.visual{height:245px}.section{padding-bottom:45px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.track{padding:9px}.section-head{align-items:start;gap:10px;flex-direction:column}.embed-wrap{grid-template-columns:1fr}.footer{flex-direction:column}.searchbox button{padding:0 15px}}
+
+/* ===== PREMIUM CLUB REDESIGN ===== */
+:root{--bg:#07090c;--panel:#10141a;--panel2:#171d25;--line:#28313b;--muted:#9ba7b5;--text:#f7fafc;--lime:#c8ff35;--cyan:#55f2df;--pink:#ff4e9b}
+body{background:radial-gradient(ellipse at 12% 2%,#233b26 0,transparent 30%),radial-gradient(ellipse at 92% 18%,#18383b 0,transparent 28%),radial-gradient(ellipse at 50% 90%,#171c2b 0,transparent 36%),#07090c;background-attachment:fixed}
+.shell{max-width:1540px;padding:0 42px}
+.topbar{height:88px;margin:0 -18px;padding:0 20px;border:1px solid #ffffff10;border-top:0;border-radius:0 0 22px 22px;background:#080b10d9;box-shadow:0 16px 50px #0005}
+.brand{font-size:20px;letter-spacing:-1px}.brandmark{width:43px;height:43px;border-radius:15px;box-shadow:0 0 35px #c8ff3555,0 0 0 5px #c8ff3510}
+.nav{gap:7px}.nav a{padding:11px 14px;border-radius:999px;font-weight:700;transition:.2s}.nav a:hover{background:#ffffff0b;color:var(--lime)}
+.btn{padding:12px 19px;border-radius:13px;font-size:12px;letter-spacing:.1px;background:#ffffff08;box-shadow:0 5px 20px #0002}
+.btn.primary{box-shadow:0 7px 25px #c8ff3525}.btn.primary:hover{box-shadow:0 8px 32px #c8ff3555;filter:brightness(1.06)}
+.hero{padding:95px 0 76px;gap:6%;min-height:570px}
+.eyebrow{font-size:10px;letter-spacing:2.7px}.eyebrow:after{content:"";height:1px;width:42px;background:#c8ff3570}
+h1{font-size:clamp(58px,8vw,112px);line-height:.9;letter-spacing:-7px;text-shadow:0 12px 60px #0008;margin:27px 0}
+.hero p{font-size:16px;line-height:1.9;color:#b5bfca;max-width:570px}
+.hero-buttons{margin-top:34px}.hero-buttons .btn{padding:15px 23px}
+.visual{height:420px;border-radius:30px;border-color:#c8ff3525;background:radial-gradient(circle at 50% 45%,#273326 0,#11171a 42%,#0b0e12 76%);box-shadow:0 30px 100px #0008,inset 0 1px #ffffff12}
+.visual:before,.visual:after{border-color:#c8ff3530;box-shadow:0 0 50px #c8ff3508}.disc{width:240px;height:240px;box-shadow:0 0 90px #c8ff3528,0 25px 55px #000a}.disc-center{width:78px;height:78px;box-shadow:0 0 30px #c8ff3570}
+.section{padding:36px 0 76px}.section-head{margin-bottom:26px}.kicker{letter-spacing:2.5px;font-size:10px}.section h2{font-size:34px;letter-spacing:-1.5px}.sub{color:#9ba7b5}
+.searchbox{max-width:760px;margin:25px 0 24px;gap:12px}.searchbox input{padding:17px 19px;border-radius:15px;background:#10151b;border-color:#303b46;font-size:14px}.searchbox button{border-radius:14px;padding:0 28px;box-shadow:0 7px 24px #c8ff3520}
+.grid{gap:18px}.track{padding:15px;border-radius:21px;background:linear-gradient(155deg,#1a2028,#10141a 72%);border-color:#ffffff12;box-shadow:0 18px 45px #0003;transition:transform .28s,border-color .28s,box-shadow .28s}.track:hover{transform:translateY(-7px);border-color:#c8ff3580;box-shadow:0 22px 55px #0006,0 0 28px #c8ff350b}
+.cover{border-radius:15px;box-shadow:0 10px 24px #0005}.track-title{font-size:14px}.artist{font-size:12px}.track-actions button{border-radius:11px;padding:11px 8px;font-size:11px;transition:.2s}.track-actions button:hover{border-color:var(--lime);filter:brightness(1.1)}
+.embed-wrap{grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);align-items:start;gap:20px}.embed-card,.info-card{padding:25px;border-radius:23px;background:linear-gradient(145deg,#171d25,#0f1319);border-color:#ffffff14;box-shadow:0 20px 60px #0004}
+.embed-card iframe{height:190px}.info-card{background:linear-gradient(145deg,#1b2425,#10151a)}
+#favoritePlaylist{padding:25px!important;border-radius:24px!important;box-shadow:0 18px 55px #0005}
+#autoDJ .embed-card{padding:28px;border-radius:26px;box-shadow:0 25px 70px #0005}
+#djPlaylist,#djMood{border-radius:13px!important;border-color:#3a4651!important;padding:15px!important;font:600 13px 'DM Sans'}
+#djQueue .track{padding:12px}
+#account .profile{padding:14px;background:#ffffff06;border:1px solid #ffffff10;border-radius:16px}
+.avatar{width:55px;height:55px;background:linear-gradient(135deg,#d9ff76,#83c91c);color:#10130a;box-shadow:0 8px 25px #c8ff3525}
+#account input[type=text]{border-radius:12px!important}
+#localAudio{accent-color:var(--lime)}
+input[type=range]{accent-color:var(--lime);cursor:pointer}
+.empty{border:1px dashed #46515e;background:#ffffff04;border-radius:17px;padding:38px 25px;color:#aab4c0;line-height:1.7}
+.connection-pill{background:#c8ff3515}
+.footer{padding:34px 0 45px;color:#8e99a7}
+.toast{border-radius:14px;box-shadow:0 15px 50px #0007;padding:14px 21px}
+#player,#account,#autoDJ,#playlists,#discover{scroll-margin-top:115px}
+@media(max-width:1000px){.shell{padding:0 25px}.hero{gap:28px}.visual{height:330px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.shell{padding:0 17px}.topbar{height:72px;margin:0 -7px;padding:0 12px}.nav{display:none}.hero{padding:62px 0 48px;min-height:0}.visual{height:285px}.hero p{font-size:14px}h1{font-size:clamp(55px,13vw,82px);letter-spacing:-4px}.section{padding:27px 0 55px}.section h2{font-size:29px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.track{padding:10px;border-radius:16px}.cover{border-radius:11px}.embed-wrap{grid-template-columns:1fr}.embed-card,.info-card{padding:18px}#autoDJ .embed-card{padding:18px}.actions .btn{padding:10px 12px}}
+@media(max-width:390px){.brand{font-size:14px}.brandmark{width:35px;height:35px}.grid{gap:8px}.track-title{font-size:12px}.track-actions{gap:5px}.track-actions button{font-size:9px;padding:9px 3px}}
+
 </style>
 </head>
 <body>
@@ -98,8 +139,14 @@ async function loadPlaylists(){
  $('playlistStatus').textContent='Playlists werden geladen …';
  $('playlistResults').innerHTML='<div class="empty">Deine Playlists werden von Spotify abgerufen …</div>';
  try{
-  const data=await api('/me/playlists?limit=50');
-  const items=Array.isArray(data.items)?data.items:[];
+  let data=await api('/me/playlists?limit=50&offset=0');
+  const items=Array.isArray(data.items)?data.items.slice():[];
+  let offset=items.length;
+  while(data.next&&offset<500){
+   data=await api('/me/playlists?limit=50&offset='+offset);
+   if(!Array.isArray(data.items)||!data.items.length)break;
+   items.push(...data.items);offset+=data.items.length;
+  }
   updateDJPlaylistOptions(items);
   renderFavoritePlaylist(items);
   if(!items.length){
@@ -182,10 +229,17 @@ async function startAutoDJ(){
  $('djQueue').innerHTML='<div class="empty">DJ bereitet die Musik vor …</div>';$('djStart').disabled=true;
  try{
   if(playlistId){
-   let data;
-   try{data=await api('/playlists/'+encodeURIComponent(playlistId)+'/items?limit=100');}
-   catch(firstError){data=await api('/playlists/'+encodeURIComponent(playlistId)+'/tracks?limit=100');}
-   djTracks=(data.items||[]).map(entry=>entry.item||entry.track).filter(t=>t&&t.id&&t.type==='track');
+   let data,endpoint='/playlists/'+encodeURIComponent(playlistId)+'/items';
+   try{data=await api(endpoint+'?limit=100&offset=0');}
+   catch(firstError){endpoint='/playlists/'+encodeURIComponent(playlistId)+'/tracks';data=await api(endpoint+'?limit=100&offset=0');}
+   const allEntries=(data.items||[]).slice();let offset=allEntries.length;
+   while(data.next&&offset<1000){
+    data=await api(endpoint+'?limit=100&offset='+offset);
+    if(!Array.isArray(data.items)||!data.items.length)break;
+    allEntries.push(...data.items);offset+=data.items.length;
+   }
+   const seenIds=new Set();
+   djTracks=allEntries.map(entry=>entry.item||entry.track).filter(t=>t&&t.id&&t.type==='track'&&!seenIds.has(t.id)&&seenIds.add(t.id));
    if(!djTracks.length)throw Error('In dieser Playlist wurden keine abspielbaren Tracks gefunden.');
    if(djShuffle)djTracks.sort(()=>Math.random()-.5);
    djIndex=0;renderDJQueue();playDJTrack(0);
@@ -211,7 +265,7 @@ $('djShuffle').addEventListener('click',()=>{
 });
 function embedPlaylist(id){$('embed').innerHTML='<iframe title="Spotify Playlist Player" src="https://open.spotify.com/embed/playlist/'+encodeURIComponent(id)+'?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';$('player').scrollIntoView({behavior:'smooth'});}
 function embed(id){$('embed').innerHTML='<iframe title="Spotify Player" src="https://open.spotify.com/embed/track/'+encodeURIComponent(id)+'?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';$('player').scrollIntoView({behavior:'smooth'}); }
-$('loginBtn').addEventListener('click',login);$('heroLogin').addEventListener('click',login);$('accountLogin').addEventListener('click',login);$('logoutBtn').addEventListener('click',logout);$('headerDisconnect').addEventListener('click',logout);$('refreshPlaylists').addEventListener('click',()=>loadPlaylists());$('searchBtn').addEventListener('click',search);$('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+$('loginBtn').addEventListener('click',e=>{e.preventDefault();login()});$('heroLogin').addEventListener('click',e=>{e.preventDefault();login()});$('accountLogin').addEventListener('click',e=>{e.preventDefault();login()});$('logoutBtn').addEventListener('click',logout);$('headerDisconnect').addEventListener('click',logout);$('refreshPlaylists').addEventListener('click',()=>loadPlaylists());$('searchBtn').addEventListener('click',search);$('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
 if(!clientId()){$('profileHint').textContent='Zuerst einmalig deine Spotify Client ID unten eintragen und speichern. Danach startet die Spotify-Anmeldung.';$('connectSetup').classList.remove('hidden')}
 handleCallback().then(()=>{if(accessToken&&!profile)loadProfile()});
 </script>
