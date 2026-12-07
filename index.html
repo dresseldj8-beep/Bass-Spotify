@@ -34,7 +34,16 @@
 <section class="hero"><div><div class="eyebrow"><i class="pulse"></i> SOUND · ENERGY · COMMUNITY</div><h1>FEEL THE<br><span>BASS.</span></h1><p>Dein Platz für fette Beats, elektronische Sounds und neue Tracks. Verbinde Spotify, entdecke Musik und starte deine nächste Bass-Session.</p><div class="hero-buttons"><a class="btn primary" id="heroLogin" href="#account" style="text-decoration:none">Jetzt verbinden&nbsp; ↗</a><a class="btn" href="#discover" style="text-decoration:none">Musik entdecken ↓</a></div></div><div class="visual"><div class="visual-tag">BASS EXPERIENCE / VISUALIZER</div><div class="disc"><div class="disc-center">♫</div></div><div class="bars" id="bars"></div><div class="visual-note">VISUAL · NO AUDIO PROCESSING</div></div></section>
 <section class="section" id="discover"><div class="section-head"><div><div class="kicker">FIND YOUR SOUND</div><h2>Musik entdecken</h2></div><div class="sub" id="searchStatus">Suche über Spotify nach Künstlern, Tracks und Alben</div></div><div class="searchbox"><input id="searchInput" type="search" placeholder="Track, Künstler oder Album suchen …" autocomplete="off"><button id="searchBtn">Suchen</button></div><div class="grid" id="results"><div class="empty">Verbinde Spotify und suche nach deinem nächsten Lieblings-Track.</div></div></section>
 <section class="section" id="playlists"><div class="section-head"><div><div class="kicker">YOUR COLLECTION</div><h2>Meine Playlists</h2><div class="sub" style="margin-top:7px">Deine gespeicherten Sounds – direkt aus deinem Spotify-Konto.</div></div><div class="section-tools"><span class="sub" id="playlistStatus">Deine Spotify-Playlists</span><button class="btn hidden" id="refreshPlaylists" type="button">↻ Aktualisieren</button></div></div><div id="favoritePlaylist" class="embed-card" style="margin-bottom:16px;border-color:#c8ff3540;background:linear-gradient(120deg,#c8ff3512,#111319 55%)"><div class="kicker">DEIN SOUND · DEIN FAVORIT</div><div class="empty" style="margin-top:12px">Verbinde Spotify und markiere eine Playlist mit ★ als deinen Favoriten.</div></div><div class="grid" id="playlistResults"><div class="empty">Verbinde Spotify, um deine Playlists hier zu sehen.</div></div></section>
-<section class="section" id="player"><div class="section-head"><div><div class="kicker">OFFICIAL SPOTIFY PLAYER</div><h2>Dein Player</h2></div><div class="sub">Offizielle Spotify-Einbettung</div></div><div class="embed-wrap"><div class="embed-card"><div class="kicker" style="margin-bottom:13px">NOW PLAYING / PREVIEW</div><div id="embed"><div class="empty">Wähle bei einem Suchergebnis „Öffnen“, um den offiziellen Spotify-Player hier einzubetten.</div></div><p class="notice">Die Wiedergabe läuft über Spotify. Die Einbettung unterliegt den Funktionen und Einschränkungen von Spotify und deinem Konto.</p></div><div class="info-card" id="account"><div class="kicker">DEIN PROFIL</div><div class="profile" style="margin-top:18px"><div class="avatar">♫</div><div><strong id="profileName">Noch nicht verbunden</strong><small id="profileStatus">Spotify-Verbindung ausstehend</small></div><span class="connection-pill hidden" id="connectedPill">ONLINE</span></div><p class="notice" id="profileHint">Melde dich mit Spotify an, um dein Profil und deine Spotify-Daten in diesem Browser abzurufen. Deine Anmeldung erfolgt direkt bei Spotify über OAuth mit PKCE.</p><button class="btn primary" id="accountLogin" style="margin-top:12px">Mit Spotify verbinden</button><button class="btn hidden" id="logoutBtn" style="margin-top:12px">Verbindung trennen</button><div id="connectSetup" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)"><div class="kicker">EINMALIGE EINRICHTUNG</div><p class="notice">Damit der Verknüpfen-Knopf direkt funktioniert, muss der Betreiber einmal die Spotify Client ID hinterlegen.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input id="clientIdInput" type="text" placeholder="Spotify Client ID" autocomplete="off" style="min-width:0;flex:1;background:#0c0f13;border:1px solid var(--line);border-radius:10px;padding:11px;color:white"><button class="btn" id="saveClientId">Speichern</button></div><a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;color:var(--lime);font-size:11px">Client ID im Spotify Developer Dashboard holen ↗</a></div></div></div></section>
+<section class="section" id="player"><div class="section-head"><div><div class="kicker">OFFICIAL SPOTIFY PLAYER</div><h2>Dein Player</h2></div><div class="sub">Offizielle Spotify-Einbettung</div></div><div class="embed-wrap"><div class="embed-card"><div class="kicker" style="margin-bottom:13px">NOW PLAYING / PREVIEW</div><div id="embed"><div class="empty">Wähle bei einem Suchergebnis „Öffnen“, um den offiziellen Spotify-Player hier einzubetten.</div></div><p class="notice">Die Wiedergabe läuft über Spotify. Die Einbettung unterliegt den Funktionen und Einschränkungen von Spotify und deinem Konto.</p></div><div class="embed-card" style="margin-top:16px">
+ <div class="kicker">BASS BOOST · LOCAL AUDIO</div><h3 style="margin:8px 0 14px">Sound-Einstellungen</h3>
+ <p class="notice" style="margin:0 0 14px">Bass-Verstärkung und Equalizer funktionieren für Audiodateien, die du hier auswählst. Spotify-Embeds sind technisch abgeschirmt und können von dieser Website nicht direkt klanglich verändert werden.</p>
+ <label style="display:block;margin:12px 0">Audiodatei auswählen <input id="localAudioFile" type="file" accept="audio/*" style="display:block;margin-top:8px;max-width:100%"></label>
+ <audio id="localAudio" controls style="width:100%;margin:8px 0"></audio>
+ <label style="display:block;margin:12px 0">Bass: <strong id="bassValue">+0 dB</strong><input id="bassGain" type="range" min="0" max="18" value="0" step="1" style="width:100%"></label>
+ <label style="display:block;margin:12px 0">Höhen: <strong id="trebleValue">+0 dB</strong><input id="trebleGain" type="range" min="-12" max="12" value="0" step="1" style="width:100%"></label>
+ <label style="display:block;margin:12px 0">Lautstärke: <strong id="volumeValue">100%</strong><input id="localVolume" type="range" min="0" max="1" value="1" step="0.05" style="width:100%"></label>
+ <button class="btn" id="resetEQ" type="button">Equalizer zurücksetzen</button>
+</div><div class="info-card" id="account"><div class="kicker">DEIN PROFIL</div><div class="profile" style="margin-top:18px"><div class="avatar">♫</div><div><strong id="profileName">Noch nicht verbunden</strong><small id="profileStatus">Spotify-Verbindung ausstehend</small></div><span class="connection-pill hidden" id="connectedPill">ONLINE</span></div><p class="notice" id="profileHint">Melde dich mit Spotify an, um dein Profil und deine Spotify-Daten in diesem Browser abzurufen. Deine Anmeldung erfolgt direkt bei Spotify über OAuth mit PKCE.</p><button class="btn primary" id="accountLogin" style="margin-top:12px">Mit Spotify verbinden</button><button class="btn hidden" id="logoutBtn" style="margin-top:12px">Verbindung trennen</button><div id="connectSetup" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)"><div class="kicker">EINMALIGE EINRICHTUNG</div><p class="notice">Damit der Verknüpfen-Knopf direkt funktioniert, muss der Betreiber einmal die Spotify Client ID hinterlegen.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input id="clientIdInput" type="text" placeholder="Spotify Client ID" autocomplete="off" style="min-width:0;flex:1;background:#0c0f13;border:1px solid var(--line);border-radius:10px;padding:11px;color:white"><button class="btn" id="saveClientId">Speichern</button></div><a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;color:var(--lime);font-size:11px">Client ID im Spotify Developer Dashboard holen ↗</a></div></div></div></section>
 </main><section class="section" id="autoDJ">
  <div class="section-head"><div><div class="kicker">NONSTOP BASS · SMART QUEUE</div><h2>Auto DJ</h2></div><div class="sub" id="djStatus">Dein persönlicher Musikmix</div></div>
  <div class="embed-card" style="border-color:#c8ff3540;background:linear-gradient(130deg,#c8ff3510,#111319 65%)">
@@ -119,6 +128,35 @@ async function loadPlaylists(){
  }
 }
 
+
+let localAudioContext=null,localSource=null,bassFilter=null,trebleFilter=null,volumeNode=null,localObjectUrl=null;
+function setupLocalAudio(){
+ const audio=$('localAudio');
+ if(!localAudioContext){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){toast('Dein Browser unterstützt den Audio-Equalizer nicht.');return false}
+  localAudioContext=new AC();localSource=localAudioContext.createMediaElementSource(audio);
+  bassFilter=localAudioContext.createBiquadFilter();bassFilter.type='lowshelf';bassFilter.frequency.value=120;
+  trebleFilter=localAudioContext.createBiquadFilter();trebleFilter.type='highshelf';trebleFilter.frequency.value=5000;
+  volumeNode=localAudioContext.createGain();
+  localSource.connect(bassFilter);bassFilter.connect(trebleFilter);trebleFilter.connect(volumeNode);volumeNode.connect(localAudioContext.destination);
+ }
+ return true;
+}
+$('localAudioFile').addEventListener('change',e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ if(localObjectUrl)URL.revokeObjectURL(localObjectUrl);
+ localObjectUrl=URL.createObjectURL(file);$('localAudio').src=localObjectUrl;
+ $('localAudio').load();setupLocalAudio();toast('Audiodatei geladen. Bass-Boost ist bereit.');
+});
+$('bassGain').addEventListener('input',e=>{if(setupLocalAudio())bassFilter.gain.value=Number(e.target.value);$('bassValue').textContent='+'+e.target.value+' dB'});
+$('trebleGain').addEventListener('input',e=>{if(setupLocalAudio())trebleFilter.gain.value=Number(e.target.value);$('trebleValue').textContent=(Number(e.target.value)>0?'+':'')+e.target.value+' dB'});
+$('localVolume').addEventListener('input',e=>{if(setupLocalAudio())volumeNode.gain.value=Number(e.target.value);$('volumeValue').textContent=Math.round(Number(e.target.value)*100)+'%'});
+$('resetEQ').addEventListener('click',()=>{
+ $('bassGain').value=0;$('trebleGain').value=0;$('localVolume').value=1;
+ if(setupLocalAudio()){bassFilter.gain.value=0;trebleFilter.gain.value=0;volumeNode.gain.value=1}
+ $('bassValue').textContent='+0 dB';$('trebleValue').textContent='+0 dB';$('volumeValue').textContent='100%';
+});
 let djTracks=[],djIndex=0,djShuffle=false;
 function renderDJQueue(){
  const host=$('djQueue');
