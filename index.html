@@ -48,8 +48,8 @@
  <div class="section-head"><div><div class="kicker">NONSTOP BASS · SMART QUEUE</div><h2>Auto DJ</h2></div><div class="sub" id="djStatus">Dein persönlicher Musikmix</div></div>
  <div class="embed-card" style="border-color:#c8ff3540;background:linear-gradient(130deg,#c8ff3510,#111319 65%)">
   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
-   <label style="flex:1;min-width:190px"><span class="kicker">DEIN SOUND</span><select id="djMood" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:10px;background:#0c0f13;color:#fff;border:1px solid var(--line)"><option value="bass house">Bass House</option><option value="tech house">Tech House</option><option value="hardstyle">Hardstyle</option><option value="drum and bass">Drum &amp; Bass</option><option value="hard techno">Hard Techno</option><option value="EDM festival">Festival EDM</option><option value="electro house">Electro House</option></select></label>
-   <button class="btn primary" id="djStart">✦ Auto DJ starten</button><button class="btn" id="djShuffle">⇄ Zufall: Aus</button>
+   <label style="flex:1;min-width:220px"><span class="kicker">DEINE SPOTIFY-PLAYLIST</span><select id="djPlaylist" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:10px;background:#0c0f13;color:#fff;border:1px solid var(--line)"><option value="">Playlist auswählen …</option></select></label><label style="flex:1;min-width:190px"><span class="kicker">ODER MUSIKSTIL</span><select id="djMood" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:10px;background:#0c0f13;color:#fff;border:1px solid var(--line)"><option value="bass house">Bass House</option><option value="tech house">Tech House</option><option value="hardstyle">Hardstyle</option><option value="drum and bass">Drum &amp; Bass</option><option value="hard techno">Hard Techno</option><option value="EDM festival">Festival EDM</option><option value="electro house">Electro House</option></select></label>
+   <button class="btn primary" id="djStart">▶ Playlist-DJ starten</button><button class="btn" id="djShuffle">⇄ Zufall: Aus</button>
   </div>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px">
    <div style="flex:1;min-width:180px"><div class="kicker">JETZT IM MIX</div><strong id="djNow" style="display:block;margin-top:6px">Noch kein Mix gestartet</strong><small id="djArtist" style="color:var(--muted)">Wähle deinen Sound und starte den Auto DJ.</small></div>
@@ -100,6 +100,7 @@ async function loadPlaylists(){
  try{
   const data=await api('/me/playlists?limit=50');
   const items=Array.isArray(data.items)?data.items:[];
+  updateDJPlaylistOptions(items);
   renderFavoritePlaylist(items);
   if(!items.length){
    $('playlistResults').innerHTML='<div class="empty">Spotify hat keine Playlists zurückgegeben. Prüfe, ob dein Konto Playlists enthält und ob Spotify den Zugriff erlaubt.</div>';
@@ -157,7 +158,7 @@ $('resetEQ').addEventListener('click',()=>{
  if(setupLocalAudio()){bassFilter.gain.value=0;trebleFilter.gain.value=0;volumeNode.gain.value=1}
  $('bassValue').textContent='+0 dB';$('trebleValue').textContent='+0 dB';$('volumeValue').textContent='100%';
 });
-let djTracks=[],djIndex=0,djShuffle=false;
+let djTracks=[],djIndex=0,djShuffle=false,availablePlaylists=[];function updateDJPlaylistOptions(items){availablePlaylists=items||[];const select=$('djPlaylist');const previous=select.value;select.innerHTML='<option value="">Playlist auswählen …</option>'+availablePlaylists.map(p=>'<option value="'+safe(p.id)+'">'+safe(p.name)+'</option>').join('');if(availablePlaylists.some(p=>p.id===previous))select.value=previous;else if(availablePlaylists.length){const favorite=localStorage.getItem(FAVORITE_KEY);select.value=availablePlaylists.some(p=>p.id===favorite)?favorite:availablePlaylists[0].id;}}
 function renderDJQueue(){
  const host=$('djQueue');
  if(!djTracks.length){host.innerHTML='<div class="empty">Starte einen Mix, um Tracks zu laden.</div>';return}
@@ -175,15 +176,29 @@ function playDJTrack(i){
 }
 async function startAutoDJ(){
  if(!accessToken){toast('Bitte zuerst Spotify verbinden.');$('account').scrollIntoView({behavior:'smooth'});return}
+ const playlistId=$('djPlaylist').value;
  const mood=$('djMood').value;
- $('djStatus').textContent='Dein Mix wird zusammengestellt …';$('djQueue').innerHTML='<div class="empty">DJ sucht passende Tracks …</div>';$('djStart').disabled=true;
+ $('djStatus').textContent=playlistId?'Deine Playlist wird geladen …':'Dein Mix wird zusammengestellt …';
+ $('djQueue').innerHTML='<div class="empty">DJ bereitet die Musik vor …</div>';$('djStart').disabled=true;
  try{
-  const queries=[mood,mood+' bass'];
-  const results=await Promise.all(queries.map(q=>api('/search?'+new URLSearchParams({q,type:'track',limit:'20'}))));
-  const seen=new Set();djTracks=results.flatMap(x=>x.tracks?.items||[]).filter(t=>t.id&&!seen.has(t.id)&&seen.add(t.id));
-  if(!djTracks.length)throw Error('Keine passenden Tracks gefunden.');
-  if(djShuffle)djTracks.sort(()=>Math.random()-.5);
-  djIndex=0;renderDJQueue();playDJTrack(0);toast('Dein '+mood+'-Mix ist bereit!');
+  if(playlistId){
+   let data;
+   try{data=await api('/playlists/'+encodeURIComponent(playlistId)+'/items?limit=100');}
+   catch(firstError){data=await api('/playlists/'+encodeURIComponent(playlistId)+'/tracks?limit=100');}
+   djTracks=(data.items||[]).map(entry=>entry.item||entry.track).filter(t=>t&&t.id&&t.type==='track');
+   if(!djTracks.length)throw Error('In dieser Playlist wurden keine abspielbaren Tracks gefunden.');
+   if(djShuffle)djTracks.sort(()=>Math.random()-.5);
+   djIndex=0;renderDJQueue();playDJTrack(0);
+   const name=availablePlaylists.find(p=>p.id===playlistId)?.name||'deiner Playlist';
+   $('djStatus').textContent='Playlist-DJ · '+name;toast('DJ spielt jetzt deine Playlist: '+name);
+  }else{
+   const queries=[mood,mood+' bass'];
+   const results=await Promise.all(queries.map(q=>api('/search?'+new URLSearchParams({q,type:'track',limit:'20'}))));
+   const seen=new Set();djTracks=results.flatMap(x=>x.tracks?.items||[]).filter(t=>t.id&&!seen.has(t.id)&&seen.add(t.id));
+   if(!djTracks.length)throw Error('Keine passenden Tracks gefunden.');
+   if(djShuffle)djTracks.sort(()=>Math.random()-.5);
+   djIndex=0;renderDJQueue();playDJTrack(0);toast('Dein '+mood+'-Mix ist bereit!');
+  }
  }catch(e){$('djStatus').textContent='Mix konnte nicht geladen werden';$('djQueue').innerHTML='<div class="empty">'+safe(e.message)+'</div>'}
  finally{$('djStart').disabled=false}
 }
