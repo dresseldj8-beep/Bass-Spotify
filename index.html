@@ -38,12 +38,13 @@
 </main><footer class="footer"><span>© <span id="year"></span> Freiburg Bass Music</span><span>Made for the bass community · Spotify ist eine Marke von Spotify AB.</span></footer>
 </div><div class="toast" id="toast"></div>
 <script>
+const DEFAULT_CLIENT_ID='2cad7e8cf4f14028bb084c49c401a5fa';
 const CLIENT_KEY='fbm_spotify_client_id',TOKEN_KEY='fbm_spotify_token',VERIFIER_KEY='fbm_pkce_verifier';
 const $=id=>document.getElementById(id);let accessToken=sessionStorage.getItem(TOKEN_KEY)||'',profile=null;
 $('year').textContent=new Date().getFullYear();
 for(let i=0;i<48;i++){const b=document.createElement('i');b.style.setProperty('--h',(8+Math.random()*40)+'px');b.style.setProperty('--d',(Math.random()*.8)+'s');$('bars').appendChild(b)}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2800)}
-function clientId(){return localStorage.getItem(CLIENT_KEY)||''}
+function clientId(){return localStorage.getItem(CLIENT_KEY)||DEFAULT_CLIENT_ID}
 $('clientIdInput').value=clientId();
 $('saveClientId').addEventListener('click',()=>{const v=$('clientIdInput').value.trim();if(!v){toast('Bitte die Client ID eintragen.');return}if(!/^[a-zA-Z0-9]+$/.test(v)){toast('Die Client ID sieht ungültig aus.');return}localStorage.setItem(CLIENT_KEY,v);toast('Spotify ist eingerichtet. Ab jetzt reicht „Spotify verbinden“.')});
 function redirectUri(){return location.origin+location.pathname}
