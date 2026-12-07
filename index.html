@@ -61,6 +61,7 @@ async function loadPlaylists(){if(!accessToken)return;$('playlistStatus').textCo
 function embedPlaylist(id){$('embed').innerHTML='<iframe title="Spotify Playlist Player" src="https://open.spotify.com/embed/playlist/'+encodeURIComponent(id)+'?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';$('player').scrollIntoView({behavior:'smooth'});}
 function embed(id){$('embed').innerHTML='<iframe title="Spotify Player" src="https://open.spotify.com/embed/track/'+encodeURIComponent(id)+'?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';$('player').scrollIntoView({behavior:'smooth'}); }
 $('loginBtn').addEventListener('click',login);$('heroLogin').addEventListener('click',login);$('accountLogin').addEventListener('click',login);$('logoutBtn').addEventListener('click',logout);$('headerDisconnect').addEventListener('click',logout);$('refreshPlaylists').addEventListener('click',()=>loadPlaylists());$('searchBtn').addEventListener('click',search);$('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
-if(!clientId()){$('profileHint').textContent='Zuerst einmalig deine Spotify Client ID unten eintragen und speichern. Danach startet die Spotify-Anmeldung.';$('connectSetup').classList.remove('hidden')}\nhandleCallback().then(()=>{if(accessToken&&!profile)loadProfile()});
+if(!clientId()){$('profileHint').textContent='Zuerst einmalig deine Spotify Client ID unten eintragen und speichern. Danach startet die Spotify-Anmeldung.';$('connectSetup').classList.remove('hidden')}
+handleCallback().then(()=>{if(accessToken&&!profile)loadProfile()});
 </script>
 </body></html>
